@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#040a12">
+  <title>NANO MECHA · 纳米机甲 001</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%233ffffa' d='M1 4L20 13L24 21L28 13L47 4L39 19L25 28L24 44L16 24L8 20Z'/%3E%3C/svg%3E">
+  <style>*{box-sizing:border-box}
+:root{
+  color-scheme:dark;
+  --accent:#4af4ff;
+  --pad:clamp(24px,4.2vw,100px);
+  --left:6.2vw;
+  --header:clamp(66px,9vh,94px);
+  --rule:rgba(163,211,239,.19);
+  --muted:#9bafc1;
+  --cut:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+  font:14px/1.5 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+  color:#f0f6ff;
+  background:#03070e;
+}
+body{margin:0;overflow:hidden}
+button,a{cursor:pointer;color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit;touch-action:manipulation}
+button{padding:0;border:0;background:none;white-space:nowrap}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button,a{transition:color .2s,background-color .2s,border-color .2s}
+button:hover,a:hover,button[aria-pressed=true]{color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+[hidden]{display:none!important}
+.symbols{position:fixed;width:0;height:0;pointer-events:none}
+button svg,.caption svg,.tips svg,a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.55;flex:none}
+header,.brand,nav,.system,button,.serial,.subtitle,.caption,.shots,.tips,.views,.bar,a,.gallery-bar,.zoom{display:flex;align-items:center}
+button,.views,.zoom{justify-content:center}
+header{
+  position:fixed;inset:0 0 auto;height:var(--header);z-index:5;justify-content:space-between;
+  padding:0 var(--pad);
+  background:linear-gradient(#030810db,#03081042);
+  border-bottom:1px solid #afe1fe20;
+}
+.brand{gap:13px}
+.crest{width:clamp(42px,3.28vw,64px);height:44px}
+.logotype{width:clamp(142px,11.55vw,215px);height:auto}
+nav{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);gap:clamp(30px,4.1vw,90px)}
+nav button{position:relative;height:100%;color:#abbacb;font-weight:500;letter-spacing:.1em;font-size:clamp(14px,1.06vw,18px);min-width:58px}
+nav button[aria-pressed=true]{color:var(--accent);text-shadow:0 0 16px #10e8ff66}
+nav button[aria-pressed=true]::before,nav button[aria-pressed=true]::after{content:'';position:absolute;bottom:-1px;left:-7px;right:-7px;height:2px;background:var(--accent);box-shadow:0 0 11px #38e8ffc7}
+nav button[aria-pressed=true]::before{height:50%;background:linear-gradient(transparent,#14e5ff14);box-shadow:none}
+.system{gap:24px;color:#d4e2ec}
+.system button{min-height:40px;min-width:32px}
+#sound{gap:10px;font-size:13px;letter-spacing:.05em}
+#sound::after{content:'';height:18px;width:1px;background:var(--rule);margin-left:19px}
+small,.serial,#fit{font-family:Consolas,"Courier New",monospace;letter-spacing:.08em}
+small{font-weight:500;font-size:12px;color:var(--muted)}
+.wave{display:flex;align-items:center;gap:3px;height:20px}
+.wave i{display:block;width:2px;height:6px;background:currentColor}
+.wave i:nth-child(2){height:13px;animation-delay:-.4s!important}
+.wave i:nth-child(3){height:19px;animation-delay:-.73s!important}
+.wave i:nth-child(4){height:11px;animation-delay:-.26s!important}
+#sound[aria-pressed=true] i{animation:equalize .8s infinite alternate}
+@keyframes equalize{0%{transform:scaleY(.4)}65%{transform:scaleY(1.25)}}
+
+section,#stage,.vignette{position:fixed;inset:0}
+#stage{
+  --cx:.608;--cy:.481;--scale:.74;
+  background:
+    radial-gradient(ellipse 34% 32% at 60% 93%,#12638640,transparent),
+    radial-gradient(ellipse 42% 69% at 61% 42%,#123749 0,#0a2030 39%,#050f1a 70%,transparent 100%),
+    linear-gradient(105deg,#03070d 4%,#060e18 29%,#030912 100%);
+}
+#stage canvas{cursor:grab;display:block;touch-action:none}
+#stage canvas:active{cursor:grabbing}
+.vignette{
+  pointer-events:none;
+  background:linear-gradient(to top,#030812b0,transparent 13%),
+    linear-gradient(to right,#02060db5,transparent 37%,transparent 80%,#01050c9c),
+    radial-gradient(ellipse 67% 82% at 60% 44%,transparent 59%,#03080f82);
+}
+.identity,.details{position:absolute;left:var(--left)}
+.identity{top:21.8%;width:min(30vw,48vh);pointer-events:none}
+.serial{gap:13px;color:var(--accent);font-weight:600;font-size:clamp(13px,1.16vw,22px);line-height:1;letter-spacing:.19em}
+.serial b{width:.33em;height:.83em;transform:skewX(-24deg);background:currentColor;box-shadow:.56em 0 #23bacd,1.12em 0 #17677a;margin:0 1.2em 0 .17em}
+.serial i{width:2em;height:1px;background:currentColor;opacity:.87}
+h1{margin:clamp(18px,2.65vh,42px) 0 clamp(19px,2.6vh,46px);line-height:0}
+h1 svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 5px 18px #99dfff0d)}
+.subtitle{font-size:clamp(16px,1.36vw,26px);letter-spacing:.31em;font-weight:500;color:#dce7f4}
+.subtitle span{display:block;width:1.48em;height:1px;margin:0 .9em 0 .6em;background:#6391a6}
+.playbar{display:flex;gap:12px;margin-top:clamp(18px,3.4vh,44px);pointer-events:auto;width:max-content}
+.playbar button,#motions button{border:1px solid #7cbed569;color:#eaf5ff;background:#0c2133cc;border-radius:4px;letter-spacing:.1em}
+.playbar button{gap:.66em;height:clamp(39px,5vh,61px);padding:0 1.18em;font-size:clamp(13px,1vw,18px)}
+.playbar svg{height:1.1em;width:1.1em}
+#watch{font-weight:600;color:#021621;background:var(--accent);border:0;clip-path:var(--cut)}
+#watch svg{fill:currentColor}
+#watch small{color:#084555;font-size:.85em;letter-spacing:.03em;padding-left:.78em;border-left:1px solid #27667766}
+#watch:hover{background:#a9fbff}
+.details{top:63%;width:min(24vw,39vh,509px)}
+#motions{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+#motions button{font-size:clamp(12px,1vw,17px);height:clamp(38px,5.6vh,61px)}
+#motions button:is(:hover,[aria-pressed=true]),#motion-toggle:is(:hover,[aria-expanded=true]){
+  background:#093945;color:var(--accent);border-color:var(--accent)
+}
+#motions:not([hidden])~*{display:none}
+#cinema{position:fixed;padding:0;border:0;max-width:none;max-height:none;width:min(100vw,177.77778dvh);background:black;overflow:hidden}
+#cinema::backdrop{background:#000e;backdrop-filter:blur(12px)}
+#cinema video{display:block;width:100%;aspect-ratio:16/9;max-height:100dvh}
+#exit-film{position:absolute;top:2%;right:1.5%;z-index:1;width:39px;height:39px;border:1px solid #aec9df55;background:#05121e99;border-radius:50%}
+#exit-film:hover{background:#0c2335}
+.caption{gap:10px;font-size:clamp(13px,1vw,18px);letter-spacing:.16em;color:#c0d0de}
+.caption svg{width:17px;height:17px;color:var(--accent)}
+.caption i{flex:1;height:1px;background:linear-gradient(to right,#6491a864,transparent);margin-left:5px}
+.shots{margin-top:clamp(11px,1.8vh,25px);gap:clamp(8px,.84vw,18px)}
+.shots button{flex:1;flex-direction:column;gap:9px;font-size:clamp(12px,.94vw,16px);color:#b6c8dc;letter-spacing:.14em}
+.shots button:is(:hover,[aria-pressed=true]){color:var(--accent)}
+.shots span{
+  position:relative;width:100%;aspect-ratio:1.33;display:block;
+  background:#64809699;clip-path:var(--cut);transition:background-color .18s
+}
+.shots span::before{
+  content:"";position:absolute;inset:1px;clip-path:var(--cut);
+  background:var(--photo) var(--pos) / var(--size) auto no-repeat;
+  transition:filter .22s;filter:saturate(.83) brightness(.91)
+}
+.shots button:is(:hover,[aria-pressed=true]) span{background:var(--accent)}
+.shots button:is(:hover,[aria-pressed=true]) span::before{filter:brightness(1.18)}
+[data-shot=head]{--photo:var(--hero);--size:300%;--pos:65.7% 5.8%}
+[data-shot=core]{--photo:var(--concept);--size:964%;--pos:15.63% 18.5%}
+[data-shot=wings]{--photo:var(--concept);--size:404%;--pos:73.65% 7.4%}
+
+.tools{
+  position:absolute;right:var(--pad);top:48%;transform:translateY(-50%);display:grid;
+  gap:clamp(10px,1.6vh,20px);
+}
+.tools button,.zoom button{width:clamp(46px,3.48vw,66px);aspect-ratio:1;position:relative;background:#0b1a29a6;border:1px solid #89b4d344;border-radius:5px;color:#d6e3ef}
+.tools button:is(:hover,[aria-pressed=true]),.views button[aria-pressed=true],.zoom button:enabled:hover{background:#0a313fbb;color:var(--accent);border-color:#4aeefaaf;box-shadow:inset 0 0 15px #12dff616,0 0 14px #12dff60a}
+.tools button::before{
+  content:attr(aria-label);pointer-events:none;opacity:0;transition:opacity .2s;
+  position:absolute;right:calc(100% + 12px);width:max-content;padding:6px 10px;color:#e2f8ff;
+  font-size:12px;letter-spacing:.1em;border:1px solid #5ac2d54f;background:#071720ec;border-radius:3px;
+}
+.tools button:is(:hover,:focus-visible)::before{opacity:1}
+.tools svg{width:48%;height:48%}
+.bar,.gallery-bar{position:absolute;bottom:4%;left:var(--pad);right:var(--pad);justify-content:space-between;height:clamp(44px,5.8vh,66px);pointer-events:none}
+.bar>*,.gallery-bar>*{pointer-events:auto}
+.tips,.download{font-size:clamp(13px,.95vw,17px);color:#9fb3c5;gap:10px;letter-spacing:.07em}
+.tips svg,.download svg{width:18px;height:18px}
+.tips i{height:13px;width:1px;background:var(--rule);margin:0 8px}
+.views{
+  position:absolute;left:61.79%;transform:translateX(-50%);height:100%;padding:5px;
+  border:1px solid #7baec852;background:#07121fea;border-radius:6px;
+  box-shadow:0 4px 20px #02070f55;
+}
+.views button{position:relative;height:100%;width:clamp(72px,5.97vw,114px);color:#bfcedd;font-size:clamp(13px,1.06vw,19px);border:1px solid transparent;border-radius:3px;letter-spacing:.1em}
+.views button:hover{color:#fff;background:#23405555}
+.views button:first-child{gap:8px;width:clamp(88px,7.1vw,142px)}
+.views button:not(:last-child,[aria-pressed=true]):not(:has(+[aria-pressed=true]))::after{content:'';position:absolute;right:-1px;top:32%;height:36%;width:1px;background:var(--rule)}
+.views svg{width:18px;height:18px}
+.download{height:40px;color:#b8cada}
+.download small{font-size:11px;letter-spacing:.05em;border:1px solid var(--rule);padding:0 4px;border-radius:3px}
+.download:hover{color:var(--accent)}
+#model.close .vignette{background:linear-gradient(to right,#010710ef 13%,#010710a6 29%,transparent 45%,transparent 77%,#02061199),linear-gradient(to top,#02070fe6,transparent 19%)}
+.fallback{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;padding:10vw;background:#080e1a}
+.fallback a{padding:1em 2em;background:#0a313f;color:var(--accent)}
+
+#gallery{background:#040911}
+.lightbox{position:absolute;inset:var(--header) 0 12%;overflow:hidden;display:grid;place-items:center;touch-action:none}
+.lightbox img{width:100%;height:100%;object-fit:contain;max-height:100%;max-width:100%;min-height:0;min-width:0;cursor:zoom-in;user-select:none}
+.gallery-bar{height:12%;bottom:0;letter-spacing:.12em}
+#image-name{color:#c7d5e2}
+.zoom{position:absolute;left:50%;transform:translateX(-50%);gap:12px}
+.zoom button{width:40px}
+.zoom button svg{width:18px}
+.zoom #fit{width:62px;background:none;border:0;color:#e0f4ff;height:40px}
+@media (max-aspect-ratio: 13/10){
+  #stage{--cx:.619;--scale:.685}
+  .views{left:63%}
+  .identity{top:25%}
+  .details{top:61%;width:26vw}
+  .tips{font-size:12px;gap:7px}
+  .tools{right:2.6vw}
+}
+@media (max-width:980px){
+  .playbar{gap:6px}
+  .playbar button{padding:0 .74em;gap:.5em;font-size:12px}
+  #motions{gap:5px}
+  :root{--pad:3vw;--left:4vw}
+  .brand{gap:7px}
+  .system{gap:12px}
+  #sound::after{margin-left:5px}
+  .logotype{width:125px}
+  .subtitle{letter-spacing:.2em;font-size:15px}
+  .views button{width:60px}
+  .views button:first-child{width:80px}
+  .download small{display:none}
+  .tips{gap:6px;font-size:12px}
+  .tips i{margin:0 3px}
+  .tools button{width:41px}
+  .shots{gap:6px}
+}
+@media (max-aspect-ratio:1/1){
+  :root{--pad:5vw;--header:clamp(85px,11svh,112px);--left:5vw}
+  header{height:calc(var(--header)*.57);border:0;background:#040a12}
+  nav{top:100%;height:calc(var(--header)*.43);border-bottom:1px solid var(--rule);width:100%;justify-content:center;gap:10vw;background:#040a12}
+  nav button{font-size:13px;min-width:49px}
+  .logotype{width:132px}
+  .crest{width:36px;height:33px}
+  #sound{font-size:12px}
+  .system{gap:13px}
+  .system svg{width:19px}
+  #stage{--cx:.48;--cy:.492;--scale:.566;background:radial-gradient(ellipse 70% 60% at 48% 48%,#123749,#081823 49%,#030912 93%)}
+  .vignette{background:linear-gradient(#02081133,transparent 40%,transparent 69%,#030811ce 94%)}
+  #model.close .vignette{background:linear-gradient(#020710fa 11%,transparent 33%,transparent 63%,#020710f2 85%)}
+  #model.close .identity>:not(.playbar){display:none}
+  .identity{top:calc(var(--header) + 2svh);width:clamp(128px,34vw,236px)}
+  .serial{font-size:10px;gap:7px;letter-spacing:.12em}
+  .serial b{margin-right:1.3em}
+  h1{margin:9px 0}
+  .subtitle{display:none}
+  .details{top:auto;bottom:10svh;left:50%;transform:translateX(-50%);width:clamp(260px,65vw,400px)}
+  .caption{display:none}
+  .shots{margin:0;gap:12px}
+  .shots button{gap:4px;font-size:12px}
+  .shots span{aspect-ratio:auto;height:clamp(34px,5.35svh,65px)}
+  .tools{top:51%;gap:1.25svh;right:3vw}
+  .tools button{width:clamp(35px,8vw,50px);background-color:#071724cd}
+  .tools svg{width:54%;height:54%}
+  .bar{bottom:2svh;height:clamp(40px,5.35svh,62px)}
+  .views{left:50%;padding:3px}
+  .views button{width:clamp(60px,17vw,105px);font-size:13px}
+  .views button:first-child{width:clamp(77px,22vw,125px)}
+  .views svg{width:16px}
+  .tips{display:none}
+  .playbar{position:fixed;top:calc(var(--header) + 2svh);right:var(--pad);margin:0}
+  .playbar button{height:35px}
+  #watch small{display:none}
+  .bar .download{position:fixed;top:calc(var(--header) + 2svh + 36px);right:var(--pad);font-size:12px;gap:6px;height:30px}
+  #motions button{height:clamp(30px,4.2svh,44px)}
+  .download svg{width:16px}
+  .gallery-bar{font-size:12px}
+  #image-name{display:none}
+  .gallery-bar .download{margin-left:auto}
+  .zoom{left:0;transform:none;gap:5px}
+  .zoom button{width:36px}
+}
+@media (max-width:379px){
+  .serial{gap:5px;letter-spacing:.04em}
+  .serial b,.serial i{display:none}
+}
+@media (max-width:359px){
+  .logotype{width:111px}
+  .sound-label{display:none}
+  .system{gap:6px}
+  .details{bottom:10svh}
+  .identity{width:105px}
+  #stage{--scale:.52;--cy:.51}
+}
+@media (max-aspect-ratio:1/1) and (min-aspect-ratio:57/100){
+  #stage{--scale:.55;--cy:.501}
+  .identity{width:min(24vw,19svh)}
+}
+@media (max-height:675px) and (min-aspect-ratio:1/1){
+  :root{--header:52px}
+  #stage{--scale:.69;--cy:.49}
+  .identity{top:18%;width:min(29vw,42vh)}
+  .playbar{margin-top:1.9vh}
+  .playbar button{height:34px}
+  #motions button{height:32px}
+  h1{margin:2vh 0}
+  .subtitle{font-size:13px}
+  .serial{font-size:11px}
+  .details{top:62%;width:min(26vw,45vh)}
+  .shots{margin-top:7px}
+  .shots button{font-size:11px;gap:3px}
+  .tools button{width:36px}
+  .bar{bottom:2%;height:38px}
+  .views{padding:3px}
+  .views button{font-size:12px}
+}
+@media (max-height:495px) and (min-aspect-ratio:1/1){
+  :root{--header:43px}
+  .logotype{width:95px}
+  .crest{width:31px}
+  nav{gap:20px}
+  nav button{font-size:12px}
+  .caption,.subtitle,.tips,.download small,.sound-label{display:none}
+  .playbar button,#motions button{height:29px;font-size:11px}
+  #watch small{display:none}
+  #motions{min-width:145px}
+  .bar{height:33px}
+  .views button{width:50px}
+  .views button:first-child{width:65px}
+  .download{margin-left:auto;font-size:12px}
+  .tools{gap:6px}
+  .tools button{width:31px}
+  .shots span{aspect-ratio:1.7}
+  .gallery-bar{font-size:11px}
+  .zoom button{width:28px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="chrome" x2="0" y2="1">
+        <stop stop-color="#fff"/><stop offset=".45" stop-color="#f1f7ff"/><stop offset="1" stop-color="#abc3d9"/>
+      </linearGradient>
+      <linearGradient id="aqua" x2=".7" y2="1"><stop stop-color="#9affff"/><stop offset="1" stop-color="#00dcff"/></linearGradient>
+      <path id="letterN" d="M0 74V0H24L74 46V0H95V74H72L21 28V74Z"/>
+      <path id="letterA" fill-rule="evenodd" d="M0 74L41 0H68L108 74H82L76 62H31L25 74ZM40 45H68L54 18Z"/>
+      <path id="letterO" fill-rule="evenodd" d="M0 16L16 0H81L97 16V58L81 74H16L0 58ZM23 23V51L28 56H69L74 51V23L69 18H28Z"/>
+      <g id="nano"><use href="#letterN"/><use href="#letterA" x="97"/><use href="#letterN" x="207"/><use href="#letterO" x="311"/></g>
+      <g id="mecha">
+        <path d="M0 74V0H27L55 38L84 0H111V74H89V28L62 63H48L22 28V74Z"/>
+        <path d="M120 74V0H203L194 17H143V28H192L184 45H143V57H203L194 74Z"/>
+        <path d="M210 16L226 0H301L292 18H239L233 24V51L239 56H302L293 74H226L210 58Z"/>
+        <path d="M309 0H332V27H379V0H402V74H379V46H332V74H309Z"/>
+        <use href="#letterA" x="405"/>
+      </g>
+      <symbol id="mark" viewBox="0 0 58 46">
+        <path fill="url(#aqua)" d="M29 0L36 8L33 12L29 7L25 12L22 8Z M0 3L21 11L29 21L37 11L58 3L49 16L40 20L45 13L38 16L29 30L20 16L13 13L18 20L9 16Z"/>
+        <path fill="url(#chrome)" d="M10 20L21 25L26 32L24 25L29 33L34 25L32 32L37 25L48 20L42 29L36 32L29 46L22 32L16 29Z"/>
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+      <symbol id="shrink" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6"/></symbol>
+      <symbol id="rotate" viewBox="0 0 24 24"><path d="M13 18c5.1-.3 9-2.7 9-5.7C22 9 17.5 6.5 12 6.5S2 9 2 12.3c0 2.2 2.4 4.6 6 5.2m-1.8-4L9 17.7 4.7 20M12 2.5v4m0 4v3m0 4v4"/></symbol>
+      <symbol id="wire" viewBox="0 0 24 24"><path d="M3 6.9 12 2l9 4.9v10.2L12 22l-9-4.9zM3 7l9 5 9-5m-9 5v10M3 17l9-5V2m0 10 9 5"/></symbol>
+      <symbol id="orbit" viewBox="0 0 24 24"><path d="M3 6.9 12 2l9 4.9v10.2L12 22l-9-4.9zM3 7l9 5 9-5m-9 5v10"/><path opacity=".3" fill="currentColor" d="M3 6.9 12 2l9 4.9-9 5z"/></symbol>
+      <symbol id="effects" viewBox="0 0 24 24"><path d="M3 13c6-1 7-2 8-10 1 8 2 9 8 10-6 1-7 2-8 9-1-7-2-8-8-9ZM19 2v6m-3-3h6M4 5v3M2.5 6.5h3"/></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 .5 6M4 4.8v5.7h5.7"/></symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+      <symbol id="focus" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/><circle cx="12" cy="12" r="4"/></symbol>
+      <symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="1.5" width="14" height="21" rx="7"/><path d="M12 6v4"/></symbol>
+      <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l6 6M7 10.5h7m-3.5-3.4V14"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+    </defs>
+  </svg>
+  <header>
+    <div class="brand">
+      <svg class="crest" aria-hidden="true"><use href="#mark"/></svg>
+      <svg class="logotype" viewBox="0 0 980 80" fill="currentColor" aria-label="NANO MECHA" role="img">
+        <g transform="translate(17 3) skewX(-12)"><use href="#nano"/><use href="#mecha" x="447"/></g>
+      </svg>
+    </div>
+    <nav aria-label="展厅导航">
+      <button data-page="model" aria-pressed="true">3D 展厅</button>
+      <button data-page="art" aria-pressed="false">概念原画</button>
+      <button data-page="sheet" aria-pressed="false">三视图</button>
+    </nav>
+    <div class="system">
+      <button id="sound" aria-pressed="false" aria-label="环境音效" title="环境音效">
+        <span class="wave"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="sound-label">音效 <small>OFF</small></span>
+      </button>
+      <button id="fullscreen" aria-label="全屏" title="全屏"><svg><use href="#expand"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="model" aria-label="机甲展厅">
+      <div id="stage"></div>
+      <div class="vignette"></div>
+      <div class="identity">
+        <div class="serial"><b></b>PROJECT <i></i> 001<a href="./" aria-label="切换到 002 圣域" style="pointer-events:auto;letter-spacing:.08em;color:#ffd391;font-size:max(.80em,10px);border:1px solid #e4b85c70;padding:.42em .56em;border-radius:2px;white-space:nowrap">002</a></div>
+        <h1>
+          <svg viewBox="0 0 533 163" role="img" aria-label="NANO MECHA">
+            <g transform="translate(17 1) skewX(-12)">
+              <use href="#nano" fill="url(#chrome)"/>
+              <use href="#mecha" y="87" fill="url(#chrome)"/>
+            </g>
+          </svg>
+        </h1>
+        <div class="subtitle">纳米机甲<span></span>量子重构</div>
+        <div class="playbar">
+          <button id="watch" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3 21 12 6 21Z"/></svg>播放短片<small>00:45</small>
+          </button>
+          <button id="motion-toggle" aria-controls="motions" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 7 7-7 7m9-14 7 7-7 7"/></svg>动作
+          </button>
+        </div>
+      </div>
+      <div class="details">
+        <div id="motions" role="group" aria-label="机甲动作" hidden>
+          <button data-motion="wake">觉醒</button>
+          <button data-motion="wings">展翼</button>
+          <button data-motion="split">解体</button>
+          <button data-motion="assemble">重组</button>
+          <button data-motion="walk">行走</button>
+          <button data-motion="run">奔跑</button>
+          <button data-motion="jump">跳跃</button>
+          <button data-motion="fly">飞行</button>
+        </div>
+        <div class="caption"><svg><use href="#focus"/></svg>部位聚焦<i></i></div>
+        <div class="shots">
+          <button data-shot="head" aria-label="聚焦头部"><span></span>头部</button>
+          <button data-shot="core" aria-label="聚焦核心"><span></span>核心</button>
+          <button data-shot="wings" aria-label="聚焦背翼"><span></span>背翼</button>
+        </div>
+      </div>
+      <div class="tools" role="group" aria-label="模型工具">
+        <button data-action="auto" aria-label="自动旋转" aria-pressed="false"><svg><use href="#rotate"/></svg></button>
+        <button data-action="wire" aria-label="线框模式" aria-pressed="false"><svg><use href="#wire"/></svg></button>
+        <button data-action="fx" aria-label="能量特效" aria-pressed="true"><svg><use href="#effects"/></svg></button>
+        <button data-action="reset" aria-label="重置视图"><svg><use href="#reset"/></svg></button>
+      </div>
+      <div class="bar">
+        <div class="tips"><svg><use href="#mouse"/></svg>拖拽旋转<i></i><svg><use href="#zoom"/></svg>滚轮缩放</div>
+        <div class="views" role="group" aria-label="整机视角">
+          <button data-shot="free" aria-pressed="true"><svg><use href="#orbit"/></svg>自由</button>
+          <button data-shot="front">正视</button>
+          <button data-shot="side">侧视</button>
+          <button data-shot="back">背视</button>
+        </div>
+        <a class="download" data-glb download="Nano-Mecha.glb"><svg><use href="#download"/></svg>下载模型<small>GLB</small></a>
+      </div>
+      <div class="fallback" hidden>
+        <p>当前浏览器无法启动 WebGL 2。请开启硬件加速后重新加载，或查看原画和三视图。</p>
+        <a data-glb download="Nano-Mecha.glb">下载 GLB 模型</a>
+      </div>
+    </section>
+
+    <section id="gallery" aria-label="原图浏览" hidden>
+      <div class="lightbox"><img draggable="false" alt=""></div>
+      <div class="gallery-bar">
+        <span id="image-name"></span>
+        <div class="zoom">
+          <button aria-label="缩小" id="out"><svg><use href="#minus"/></svg></button>
+          <button aria-label="还原图片大小" id="fit">100%</button>
+          <button aria-label="放大" id="in"><svg><use href="#plus"/></svg></button>
+        </div>
+        <a download class="download"><svg><use href="#download"/></svg>下载原图</a>
+      </div>
+    </section>
+  </main>
+  <dialog id="cinema" aria-label="苍穹觉醒">
+    <button id="exit-film" aria-label="关闭短片" autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
+    </button>
+    <video src="./assets/awakening.mp4" playsinline controls preload="none" aria-label="苍穹觉醒，45 秒有声短片"></video>
+  </dialog>
+  
+  <script type="module" src="./nano.js"></script>
+</body>
+</html>
