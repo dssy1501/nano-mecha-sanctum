@@ -276,6 +276,17 @@ h1 svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 5px 18px #ff
   .gallery-bar{font-size:11px}
   .zoom button{width:28px}
 }
+@media (max-aspect-ratio:1/1) and (max-width:500px){
+  .serial b,.serial i{display:none}
+  .serial{gap:5px;letter-spacing:.04em}
+  .poses{gap:4px}
+  .poses button{width:clamp(53px,17.2vw,78px);letter-spacing:.04em}
+  .identity{width:31vw}
+}
+@media (max-width:359px){
+  .poses svg{display:none}
+  .poses button{width:48px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -361,6 +372,7 @@ h1 svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 5px 18px #ff
       <div class="poses" role="group" aria-label="机甲姿态">
         <button data-pose="stand" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m3 8 5-3 4 3 4-3 5 3-4 4-2 7H9l-2-7zM7 12l5 3 5-3M12 8v3"/></svg>站立</button>
         <button data-pose="guard" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2 3.6 6v5c0 4.6 4 8.7 8.4 11 4.4-2.3 8.4-6.4 8.4-11V6zM12 6l3 5-3 5-3-5Z"/></svg>持盾</button>
+        <button data-pose="armed" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M15 10l6-8-8 6-1 3 3-1Zm-3 1L2 21M6 3v6M3 6h6m8 6 5 2v3c0 2-3 4-5 5-2-1-5-3-5-5v-3z"/></svg>枪盾</button>
       </div>
       <div class="details">
         <div class="caption"><svg><use href="#focus"/></svg>部位聚焦<i></i></div>

@@ -96,7 +96,7 @@ h1 svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 5px 18px #99
 .details{top:63%;width:min(24vw,39vh,509px)}
 #motions{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
 #motions button{font-size:clamp(12px,1vw,17px);height:clamp(38px,5.6vh,61px)}
-#motions button:is(:hover,[aria-pressed=true]),#motion-toggle:is(:hover,[aria-expanded=true]){
+#crystal:is(:hover,[aria-pressed=true]),#motions button:is(:hover,[aria-pressed=true]),#motion-toggle:is(:hover,[aria-expanded=true]){
   background:#093945;color:var(--accent);border-color:var(--accent)
 }
 #motions:not([hidden])~*{display:none}
@@ -295,6 +295,25 @@ h1 svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 5px 18px #99
   .gallery-bar{font-size:11px}
   .zoom button{width:28px}
 }
+@media (max-width:1279px){
+  #watch small{display:none}
+  .playbar button{padding-inline:.75em}
+}
+@media (max-aspect-ratio:1/1) and (max-width:500px){
+  .playbar button{padding-inline:.7em}
+  #watch svg,#motion-toggle svg{display:none}
+  #watch{letter-spacing:.02em}
+}
+@media (max-aspect-ratio:1/1) and (max-width:420px){
+  .serial b,.serial i{display:none}
+  .serial{gap:4px;letter-spacing:.04em}
+  .playbar{gap:4px}
+  .playbar button{padding-inline:.62em}
+}
+@media (max-width:359px){
+  #crystal svg{display:none}
+  .playbar button{padding-inline:.48em}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -377,6 +396,9 @@ h1 svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 5px 18px #99
           </button>
           <button id="motion-toggle" aria-controls="motions" aria-expanded="false">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 7 7-7 7m9-14 7 7-7 7"/></svg>动作
+          </button>
+          <button id="crystal" aria-label="碎晶光刃" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="m8 13 8-9 6-2-2 6-9 8zM5 12l7 7m-4-3-5 5M4 4v5M1.5 6.5h5"/></svg>光刃
           </button>
         </div>
       </div>
