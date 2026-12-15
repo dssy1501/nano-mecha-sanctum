@@ -43,11 +43,11 @@ var a_=[.58,.62,.67],l_=[.16,.14,.115];function c_(i,e){i.uniforms.paint={value:
     // \u7532\u7247\u5C40\u90E8\u7684\u62C9\u4E1D\u6539\u53D8\u53CD\u5C04\u6E05\u6670\u5EA6\u3002\u7F29\u8FDC\u540E\u6EE4\u9664\u4E9A\u50CF\u7D20\u7EC6\u7EB9\u3002
     float along=p.x*1.8+p.y*4.7;
     float brush=sin(along*6.283)*(.55+.45*sin(p.y*7.1))*(1.-smoothstep(.23,.68,fwidth(along)));
-    roughnessFactor+=.034*(rnd-.5)*closeUp+.046*gap+.015*brush+.067*(.24-tint);
+    roughnessFactor+=.034*(rnd-.5)*closeUp+.046*gap+.015*brush+.041*(.24-tint);
     normal=normalize(normal+vec3(.007,-.005,.002)*brush);
   `).replace("#include <opaque_fragment>",`
     float rim=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),4.);
-    float strength=.12+.48*farView;
+    float strength=.10+.25*farView;
     outgoingLight*=mix(.83,.31+.84*sqrt(tint),strength);
     outgoingLight*=1.-.16*gap+.076*(rnd-.5)*closeUp;
     outgoingLight+=plates*strength*.29;
