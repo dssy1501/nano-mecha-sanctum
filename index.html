@@ -288,6 +288,60 @@ h1 svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 5px 18px #ff
   .poses svg{display:none}
   .poses button{width:48px}
 }
+/* 两种视图共用相机和部位聚焦，光点页的缩略图取自全身原画。 */
+.grain,#art-download,.points .poses,.points .bar [data-glb],.points [data-action=wire]{display:none}
+.points #art-download{display:flex}
+.points #stage{
+  --cx:.624;--cy:.499;--scale:.807;
+  background:radial-gradient(ellipse 36% 56% at 62% 47%,#221f20,#121216 63%,#090a0e)
+}
+.points #stage[aria-busy]::after{
+  content:"正在载入光点原画…";position:absolute;left:calc(var(--cx)*100%);top:50%;transform:translate(-50%,-50%);
+  color:var(--accent);letter-spacing:.1em;font-size:14px;pointer-events:none
+}
+.points .grain{
+  position:absolute;left:var(--left);top:46.4%;width:min(25vw,40vh);
+  display:grid;grid-template-columns:1fr auto;gap:3px 22px;align-items:center;
+}
+.grain label{display:flex;gap:10px;justify-content:space-between;font-size:13px;letter-spacing:.1em;color:#e5d8c7}
+.grain output{font:14px Consolas,monospace;letter-spacing:.06em;color:var(--accent)}
+.grain input{width:100%;min-width:0;height:24px;margin:0;cursor:pointer;accent-color:var(--accent);touch-action:none}
+#original{grid-area:1/2/3/3;color:#ffdb9f;gap:7px;font-size:13px;letter-spacing:.08em;background:#34291e9c;border:1px solid #cfaa705e;border-radius:4px;height:40px;padding:0 12px}
+#original svg{width:16px;height:16px}
+#original:hover{border-color:var(--accent)}
+.points .shots button{--photo:var(--portrait)}
+.points [data-shot=head]{--size:360%;--pos:47% 0%}
+.points [data-shot=core]{--size:345%;--pos:46% 18%}
+.points [data-shot=wings]{--size:300%;--pos:90% 8%}
+@media (min-aspect-ratio:1/1) and (max-width:1100px){
+  nav{gap:2.8vw;left:52%}
+  nav button{font-size:13px}
+  .points .grain{width:30vw;gap:0 10px}
+}
+@media (min-aspect-ratio:1/1) and (max-aspect-ratio:13/10){
+  .points #stage{--scale:.707}
+}
+@media (max-aspect-ratio:1/1){
+  nav{gap:6vw}
+  .points #stage{--cx:.468;--cy:.494;--scale:.579;background:radial-gradient(ellipse 57% 49% at 48% 43%,#292526,#0b0c10 88%)}
+  .points .grain{top:calc(var(--header) + 1.6svh);right:var(--pad);left:auto;width:54vw;gap:0 3vw}
+  .grain label,.grain output,#original{font-size:12px;letter-spacing:0}
+  #original{padding:0 9px;height:34px}
+  #original svg{display:none}
+}
+@media (max-aspect-ratio:1/1) and (max-width:360px){
+  nav{gap:4.2vw}
+  .points #stage{--scale:.54}
+  .points .grain{gap:0 2vw}
+  #original{padding:0 6px}
+  .grain label{gap:2px}
+}
+@media (max-height:490px) and (min-aspect-ratio:1/1){
+  .points #stage{--scale:.717}
+  .points .grain{width:30vw;top:42%}
+  .grain label,.grain output,#original{font-size:11px}
+  #original{height:30px;padding:0 6px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -337,6 +391,7 @@ h1 svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 5px 18px #ff
     </div>
     <nav aria-label="展厅导航">
       <button data-page="model" aria-pressed="true">3D 展厅</button>
+      <button data-page="points" aria-pressed="false">光点原画</button>
       <button data-page="art" aria-pressed="false">姿态设定</button>
       <button data-page="sheet" aria-pressed="false">三视图</button>
     </nav>
@@ -375,6 +430,11 @@ h1 svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 5px 18px #ff
         <button data-pose="guard" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2 3.6 6v5c0 4.6 4 8.7 8.4 11 4.4-2.3 8.4-6.4 8.4-11V6zM12 6l3 5-3 5-3-5Z"/></svg>持盾</button>
         <button data-pose="armed" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M15 10l6-8-8 6-1 3 3-1Zm-3 1L2 21M6 3v6M3 6h6m8 6 5 2v3c0 2-3 4-5 5-2-1-5-3-5-5v-3z"/></svg>枪盾</button>
       </div>
+      <div class="grain">
+        <label for="pitch">光点间距 <output for="pitch" id="pitch-value">1 px</output></label>
+        <input type="range" id="pitch" min="1" max="10" value="1" step="1">
+        <button id="original"><svg><use href="#focus"/></svg>查看原画</button>
+      </div>
       <div class="details">
         <div class="caption"><svg><use href="#focus"/></svg>部位聚焦<i></i></div>
         <div class="shots">
@@ -392,12 +452,13 @@ h1 svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 5px 18px #ff
       <div class="bar">
         <div class="tips"><svg><use href="#mouse"/></svg>拖拽旋转<i></i><svg><use href="#zoom"/></svg>滚轮缩放</div>
         <div class="views" role="group" aria-label="整机视角">
-          <button data-shot="free" aria-pressed="true"><svg><use href="#orbit"/></svg>自由</button>
+          <button data-shot="free" aria-pressed="true"><svg><use href="#orbit"/></svg><span id="view-label">自由</span></button>
           <button data-shot="front">正视</button>
           <button data-shot="side">侧视</button>
           <button data-shot="back">背视</button>
         </div>
         <a class="download" data-glb download="Sanctum-002.glb"><svg><use href="#download"/></svg>下载模型<small>GLB</small></a>
+        <a class="download" id="art-download" download="Sanctum-art.png"><svg><use href="#download"/></svg>下载原画<small>PNG</small></a>
       </div>
       <div class="fallback" hidden>
         <p>当前浏览器无法启动 WebGL 2。请开启硬件加速后重新加载，或查看原画和三视图。</p>
